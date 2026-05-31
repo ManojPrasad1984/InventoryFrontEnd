@@ -1,0 +1,77 @@
+/* ── Global CSS + reusable Tailwind component classes ── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --pepsi-blue: #004B93;
+    --pepsi-red:  #E3001B;
+  }
+
+  body {
+    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           font-medium text-sm transition-all duration-150 disabled:opacity-50
+           disabled:cursor-not-allowed focus:outline-none focus:ring-2
+           focus:ring-offset-2 focus:ring-pepsi-blue cursor-pointer;
+  }
+  .btn-primary {
+    @apply bg-pepsi-blue text-white hover:bg-blue-800 active:bg-blue-900;
+  }
+  .btn-danger {
+    @apply bg-pepsi-red text-white hover:bg-red-700;
+  }
+  .btn-outline {
+    @apply border border-gray-300 dark:border-gray-600 text-gray-700
+           dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  /* ── Forms ── */
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
+  }
+  .form-input {
+    @apply w-full rounded-lg border border-gray-300 dark:border-gray-600
+           bg-white dark:bg-gray-700 text-gray-900 dark:text-white
+           px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-pepsi-blue
+           focus:border-transparent transition-colors;
+  }
+  .form-error {
+    @apply text-xs text-red-500 mt-1;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-success {
+    @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300;
+  }
+  .badge-warning {
+    @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300;
+  }
+  .badge-danger {
+    @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300;
+  }
+  .badge-gray {
+    @apply bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300;
+  }
+
+  /* ── Table ── */
+  .table-card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-sm
+           border border-gray-100 dark:border-gray-700 overflow-hidden;
+  }
+}
